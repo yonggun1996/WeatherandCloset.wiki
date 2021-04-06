@@ -11,4 +11,12 @@
 
 3. 이 URL을 주소창에 입력해 데이터가 어떻게 나오는지 확인합니다.
 ![](https://user-images.githubusercontent.com/68115246/113649149-e1273200-96c8-11eb-9ae0-9ac06741b1fe.PNG)
+
 주황색 글씨로 된 부분을 살펴보시면 됩니다. lat는 위도를 lon은 경도를 입력합니다. 그리고 API key부분엔느 자신이 발급 받은 API key를 넣고 주소창에 입력을 합니다.
+
+![](https://user-images.githubusercontent.com/68115246/113649919-47f91b00-96ca-11eb-91e3-e755818659e9.PNG)
+
+참고로 수치들이 kelvin단위로 나옵니다. 그래서 units(단위)을 metric으로 바꿔주면 섭씨온도대로 나옵니다.
+
+4. 각각 어떠한 것들을 나타내는지 알아봅시다.
+
