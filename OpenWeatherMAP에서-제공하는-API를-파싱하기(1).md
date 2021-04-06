@@ -20,3 +20,14 @@
 
 4. 각각 어떠한 것들을 나타내는지 알아봅시다.
 
+![](https://user-images.githubusercontent.com/68115246/113650681-9529bc80-96cb-11eb-9fe3-efad2332845c.PNG)
+
+이 부분은 현재 날씨에 대한 모든 정보를 담았습니다. 기온, 체감온도, 일출/일몰시간, 구름, 바람세기 등등을 말이죠.
+
+![](https://user-images.githubusercontent.com/68115246/113650689-98bd4380-96cb-11eb-8cbc-000c92c8cf01.PNG)
+
+이 부분은 각 시간대별 날씨 정보를 담고 있습니다. dt는 시간인데 이는 unixtime입니다. 그 외의 부분은 동일합니다.
+
+저는 이 영상을 보고 이 api가 어떤 api인지 알게 되었습니다.
+
+출처 : https://www.youtube.com/watch?v=ccTAedW2KPg&t=411s
