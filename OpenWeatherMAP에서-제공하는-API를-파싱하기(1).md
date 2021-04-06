@@ -10,3 +10,5 @@
 ![](https://user-images.githubusercontent.com/68115246/113647189-4f69f580-96c5-11eb-9911-2b5e112b4820.PNG)
 
 3. 이 URL을 주소창에 입력해 데이터가 어떻게 나오는지 확인합니다.
+![](https://user-images.githubusercontent.com/68115246/113649149-e1273200-96c8-11eb-9ae0-9ac06741b1fe.PNG)
+주황색 글씨로 된 부분을 살펴보시면 됩니다. lat는 위도를 lon은 경도를 입력합니다. 그리고 API key부분엔느 자신이 발급 받은 API key를 넣고 주소창에 입력을 합니다.
