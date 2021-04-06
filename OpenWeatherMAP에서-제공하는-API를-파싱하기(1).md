@@ -4,9 +4,9 @@
 ※로그인이 되어있다는 가정하에 이 글을 남깁니다.
 
 1. 자신의 API KEY를 확인합니다.
+![](https://user-images.githubusercontent.com/68115246/113648582-c902e300-96c7-11eb-8b51-7c3683bc71b5.PNG)
 
 2. 상단의 Price탭을 선택해 사각형 그림으로 되어있는 곳을 클릭합니다. 이 메뉴가 2일동안 1시간단위로 제공하는 API 입니다.
 ![](https://user-images.githubusercontent.com/68115246/113647189-4f69f580-96c5-11eb-9911-2b5e112b4820.PNG)
 
-
-
+3. 이 URL을 주소창에 입력해 데이터가 어떻게 나오는지 확인합니다.
