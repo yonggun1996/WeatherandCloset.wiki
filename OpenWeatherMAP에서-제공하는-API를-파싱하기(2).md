@@ -66,3 +66,4 @@
     }
 )`
 
+![OpenWeatherAPI5](https://user-images.githubusercontent.com/68115246/113650681-9529bc80-96cb-11eb-9fe3-efad2332845c.PNG)
