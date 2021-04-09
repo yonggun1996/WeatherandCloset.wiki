@@ -75,5 +75,7 @@ val jsonObjectRequest = JsonObjectRequest(Request.Method.GET, url, null,
 이 코드는 위의 이미지를 참조로 했으며, 실질적으로 json 데이터를 가져오는 방법은 주석으로 설명을 대신하겠습니다.
 
 -Json 데이터를 가져오는 방법을 알게된 사이트 : https://kkangsnote.tistory.com/44
+
 -Volley로 Json 파일을 파싱하는 방법을 알게된 동영상 : https://www.youtube.com/watch?v=y2xtLqP8dSQ
+
 -코틀린으로 volley를 구현한 블로그 : https://link2me.tistory.com/1824
