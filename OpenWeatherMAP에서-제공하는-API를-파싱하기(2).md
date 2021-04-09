@@ -25,15 +25,18 @@
 
 3. Json 파일을 끌어올 수 있게 jsonParse함수를 생성합니다. 이 함수에는 URL, RequestQueue를 선언합니다.
 
-`private fun jsonparse() {
+`
+private fun jsonparse() {
     val url =
         "https://api.openweathermap.org/data/2.5/onecall?lat=${latitude}&lon=${longitude}&exclude=24,daily=2&appid=APPKEY&units=metric"//URL
     val requestQueue = Volley.newRequestQueue(application)//RequestQueue 변수 선언
-}`
+}
+`
 
 4. URL에 대한 응답을 받기 위한 JsonObjectRequest 변수를 선언합니다. 이때 들어와야하는 파리미터는 데이터를 받아 들이는 방식(Post, Get 등등..), url, 받아들이는게 성공한 경우의 코드, 실패한 경우의 코드 이것들을 받아와야 합니다.
 
-`val jsonObjectRequest = JsonObjectRequest(Request.Method.GET, url, null,
+`
+val jsonObjectRequest = JsonObjectRequest(Request.Method.GET, url, null,
 
     Response.Listener { response ->
         val jsonObject = response.getJSONObject("current")//current 객체를 가져오기 위한 코드
@@ -64,7 +67,8 @@
     Response.ErrorListener {
         Toast.makeText(this,"데이터를 호출하는데 실패했습니다.", Toast.LENGTH_SHORT).show()//데이터를 불러오지 못할 경우 토스트 메세지를 남긴다
     }
-)`
+)
+`
 
 ![OpenWeatherAPI5](https://user-images.githubusercontent.com/68115246/113650681-9529bc80-96cb-11eb-9fe3-efad2332845c.PNG)
 
