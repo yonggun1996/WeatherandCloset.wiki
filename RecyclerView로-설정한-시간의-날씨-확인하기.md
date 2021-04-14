@@ -194,3 +194,6 @@ mRecyclerView.adapter = adapter
 ```kotlin
 mRecyclerView.layoutManager = LinearLayoutManager(this).also { it.orientation = LinearLayoutManager.HORIZONTAL }
 ```
+
+-RecyclerView를 어떻게 설정하는지 알게 된 블로그 : https://dalgonakit.tistory.com/138
+-RecyclerView를 가로로 보여주게 하는 방법을 알게된 블로그 : https://gyubgyub.tistory.com/36
