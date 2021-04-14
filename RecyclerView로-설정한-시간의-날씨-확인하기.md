@@ -85,3 +85,112 @@ setting_weather_list.add(WeatherData(setting_date_txt,weather_icon,setting_weath
 </LinearLayout>
 ```
 
+5. REcyclerView의 어댑터에 사용할 뷰홀더를 kt파일로 만듭니다. set_weather.xml에서 설정한 이미지뷰, 테그트뷰를 여기서 정의합니다.
+
+```kotlin
+//RecyclerView 어댑터에 사용할 뷰홀더
+class WeatherDataViewHolder(v : View) : RecyclerView.ViewHolder(v) {
+
+    var view : View = v//activity_set_weather xml파일의 이미지와 텍스트뷰를 설정하기위해 view를 끌어온다
+
+    fun bind(item: WeatherData){
+
+        //이미지 설정
+        val url = "http://openweathermap.org/img/wn/${item.weather_img_code}@2x.png"
+        Glide.with(view.context)
+            .load(url)
+            .into(view.setting_image_iv)
+
+        view.setting_date_tv.text = item.date//날짜 설정
+        view.setting_weather_tv.text = "날씨 : " + item.weather_text//날씨 설정
+        view.setting_temp_tv.text = "기온 : " + item.temp.toString()//온도 설정
+    }
+
+}
+
+```
+
+6. Adapter 클래스를 만듭니다. 이 클래스는 RecyclerView.Adapter<WeatherDataViewHolder>()를 상속받은 후 필수로 선언해야하는 메소드들을 선언합니다.
+
+```kotlin
+class WeatherAdapter(val itemList : ArrayList<WeatherData>) : RecyclerView.Adapter<WeatherDataViewHolder>() {
+
+    override fun getItemCount(): Int {
+        //생성자로부터 받은 데이터의 갯수 측정
+       return itemList.size
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WeatherDataViewHolder {
+        //어댑터에서 사용할 뷰홀더를 성정
+        val inflatedView = LayoutInflater.from(parent.context)
+            .inflate(R.layout.activity_set_weathers,parent,false)
+
+        return WeatherDataViewHolder(inflatedView)
+    }
+
+    override fun onBindViewHolder(holder: WeatherDataViewHolder, position: Int) {
+        //뷰홀더의 apply 함수를 이용해서 bind함수를 호출해서
+        //각각의 데이터를 item_contacts를 사용하는 ViewHolder에 적용한다.
+        val item = itemList[position]
+        holder.apply {
+            bind(item)
+        }
+    }
+}
+```
+
+-getCount() : 생성자로붙 받은 데이터의 갯수 측정
+-onCreateViewHolder(parent: ViewGroup, viewType: Int) : 어댑터에서 사용할 뷰홀더를 설정
+-onBindViewHolder(holder: WeatherDataViewHolder, position: Int) : 뷰홀더의 apply함수를 이용해 bind함수를 호출한다. 그 후 각각의 데이터를 item_contacts를 사용하는 ViewHolder에 적용한다
+
+7. WeatherActivity에서 어댑터를 연결하는 코드를 작성합니다.
+
+```kotlin
+val adapter = WeatherAdapter(setting_weather_list)
+mRecyclerView.adapter = adapter
+```
+
+8. activity_weather.xml에 RecyclerView를 선언해 설정한 데이터들이 들어갈 수 있도록 합니다.
+
+```
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="10dp"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.5"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="설정한 시간의 날씨"
+            android:textSize="30dp"
+            android:layout_marginBottom="10dp"
+            android:textColor="@color/text"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/mRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="horizontal"
+            app:reverseLayout="true"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+    </LinearLayout>
+</LinearLayout>
+```
+
+9. 저는 RecyclerView를 가로로 보여줘야 했기 때문에 다음과 같이 코드를 짰습니다.
+
+```kotlin
+mRecyclerView.layoutManager = LinearLayoutManager(this).also { it.orientation = LinearLayoutManager.HORIZONTAL }
+```
